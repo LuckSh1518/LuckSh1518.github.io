@@ -18,6 +18,7 @@ Java Full Stack Developer and B.Tech Computer Science (AI & ML) graduate (2026),
 
 | Project | What it is | Stack |
 |---|---|---|
+| [Witcherr](https://github.com/LuckSh1518/Witcherr) | Privacy-first scam & phishing detection platform with a deterministic risk engine | Java 21, Spring Boot 3.5, PostgreSQL, Docker, GitHub Actions |
 | [Fundlens](https://github.com/LuckSh1518/Fundlens) | Startup discovery & hiring platform using real Y Combinator data, with consent-based introductions | Java 25, Spring Boot, PostgreSQL, Docker, JavaScript |
 | [Payflow Digital Wallet](https://github.com/LuckSh1518/Digital-wallet) | Payment-style wallet with transfers, ledger and passbook | Java 21, Spring Boot, JPA, MySQL/H2, HTML/CSS/JS |
 

@@ -134,7 +134,7 @@ nav.open .mm{max-height:320px}
 </style>
 <section class="glance band" aria-label="At a glance"><div class="wrap">
   <div class="gl rv">
-    <div><b>5 projects</b><span>2 full stack apps live on GitHub</span></div>
+    <div><b>6 projects</b><span>3 full stack apps live on GitHub</span></div>
     <div><b>Spring Boot</b><span>REST · JPA · Security</span></div>
     <div><b>Fintech</b><span>wallets, ledgers, transfers</span></div>
     <div><b>Applied AI</b><span>RAG, agents, evals</span></div>
@@ -148,7 +148,8 @@ nav.open .mm{max-height:320px}
 .flt button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer;transition:all .25s}
 .flt button:hover{color:var(--ink);border-color:#ffffff40}
 .flt button[aria-pressed=true]{background:var(--y);color:#0b0b0b;border-color:var(--y)}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:1040px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat .card:first-child{grid-column:1/-1}}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s,opacity .35s}
 @media(hover:hover){.card:hover{transform:translateY(-4px);border-color:#ffd60a99;box-shadow:0 18px 40px -24px #ffd60a55}}
 .card.hide{display:none}
@@ -276,6 +277,10 @@ footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 const GH="https://github.com/LuckSh1518",EMAIL="tyagiluckshay100@gmail.com";
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const W=[
+ {n:"Witcherr",sub:"Scam & phishing detection platform",st:"Live on GitHub",live:1,f:1,tg:["fs","fin"],r:GH+"/Witcherr",
+  what:"Paste a suspicious SMS, WhatsApp message or link and get an evidence-backed risk verdict — with your private data redacted first.",
+  b:["Deterministic risk engine for India-focused scam tactics and look-alike URLs","Redacts OTPs, card, Aadhaar/PAN and UPI data before anything is stored","Hashed device tokens, rate limiting, strict CSP; 27 tests and CI"],
+  t:["Java 21","Spring Boot 3.5","PostgreSQL","Docker","GitHub Actions"]},
  {n:"Fundlens",sub:"Startup discovery & hiring platform",st:"Live on GitHub",live:1,f:1,tg:["fs","ai"],r:GH+"/Fundlens",
   what:"Helps job seekers find real startups, browse reviewed openings and request introductions — with consent built in.",
   b:["Search & filter real Y Combinator company data","Admin-reviewed jobs and funding briefs; contacts shared only after acceptance","Optional AI resume matching, Google/LinkedIn sign-in, Docker setup"],
@@ -304,7 +309,7 @@ document.getElementById('sgrid').innerHTML=S.map(([h,p])=>`<div><h3>${esc(h)}</h
 
 /* Live GitHub repos: newest first, practice/old repos hidden */
 const HIDE=["test-app","test-app1","portfolio1","arstech","lucksh1518.github.io"];
-const DESC={"fundlens":"Startup discovery & hiring platform on real Y Combinator data — Spring Boot, PostgreSQL, Docker.","digital-wallet":"Payflow — full stack digital wallet with P2P transfers, ledger and passbook."};
+const DESC={"fundlens":"Startup discovery & hiring platform on real Y Combinator data — Spring Boot, PostgreSQL, Docker.","digital-wallet":"Payflow — full stack digital wallet with P2P transfers, ledger and passbook.","witcherr":"Privacy-first scam & phishing detection platform — Spring Boot risk engine, redaction, CI."};
 const ghl=document.getElementById('ghl');
 const ago=d=>{const days=Math.floor((Date.now()-new Date(d))/864e5);if(days<1)return"today";if(days<30)return days+"d ago";const m=Math.floor(days/30);return m<12?m+" mo ago":Math.floor(m/12)+" yr ago"};
 const ghFail=()=>{ghl.innerHTML='<div class="ghs">Couldn\'t load repos right now — see them all on GitHub.</div>'};
