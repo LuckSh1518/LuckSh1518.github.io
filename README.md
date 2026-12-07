@@ -8,6 +8,7 @@ Java Full Stack Developer and B.Tech Computer Science (AI & ML) graduate (2026),
 
 - **Profile** — role, location, education, core stack and availability at a glance
 - **My Work** — featured full stack projects with links to their code, filterable by Full stack / Fintech / AI
+- **Latest on GitHub** — pulled live from the GitHub API, so new public repos appear automatically (practice repos are hidden via the `HIDE` list in `index.html`)
 - **Skills** — languages, frontend, backend, databases, tools, AI & CS fundamentals
 - **Education & practice** — B.Tech (AKTU), DSA in Java, system design
 - **Resume** — one-click PDF download
