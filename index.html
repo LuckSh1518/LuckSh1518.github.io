@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lakshay Tyagi — Java Full Stack Developer</title>
+<meta name="claude:search" content="A recruiter-friendly personal portfolio website for a Java full stack developer focused on fintech and applied AI. Visitors see a profile card, a quick at-a-glance strip, filterable work cards with GitHub links, skills, education and a one-click resume download. Black and yellow theme with smooth scroll-in transitions. Also known as a developer portfolio, personal site or resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, scannable, recruiter-first — every section answers one question fast.
+   IDEA: a developer's ID badge + case-file cards: who he is in 5 seconds, what he built in 30.
+   PICTURE: a yellow-edged profile badge in the hero with role, availability and links.
+   COLOUR & TYPE: black #0b0b0b field, near-black panels, signal yellow #ffd60a accent; Inter Tight 700 + Inter.
+   LAYOUT: hero (intro + badge), glance strip, My Work (2 featured + compact list), skills, education, contact. */
+:root{color-scheme:dark;--bg:#0b0b0b;--p1:#141413;--p2:#1b1b19;--y:#ffd60a;--ink:#f4f4ef;--mute:#a3a39b;--line:#2a2a26;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head p{margin:6px 0 0;color:var(--mute);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--y);color:#0b0b0b}.btn.p:hover{background:#fff}
+.btn.s{border-color:#ffffff33}.btn.s:hover{border-color:var(--y);color:var(--y)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:#0b0b0bd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;max-width:1140px}
+nav{padding:0 max(5vw,16px)}
+.logo{font:700 17px "Inter Tight",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--y);color:#0b0b0b;display:grid;place-items:center;font-style:normal;font-size:13px}
+.links{display:flex;gap:2px;align-items:center}
+.links a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14.5px;color:var(--mute);transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:#ffffff0f}
+.links a.cv{background:var(--y);color:#0b0b0b;font-weight:600;margin-left:6px}
+.links a.cv:hover{background:#fff}
+@media(max-width:700px){.links a:not(.cv){display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>LT</i>Lakshay Tyagi</a>
+  <div class="links"><a href="#work">My Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="cv" href="Lakshay_Tyagi_Resume.pdf" download data-resume>Resume ↓</a></div>
+</div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--p1);padding:6px 12px;border-radius:99px;font-size:13.5px;color:var(--mute);margin-bottom:20px}
+.pill b{width:8px;height:8px;border-radius:50%;background:#58d68d;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #58d68d80}70%{box-shadow:0 0 0 8px #58d68d00}100%{box-shadow:0 0 0 0 #58d68d00}}
+.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--y);display:block;font-size:.48em;font-weight:600;letter-spacing:0;margin-top:12px}
+.hero .intro{color:#d6d6cf;font-size:17px;max-width:54ch;margin:18px 0 14px}
+.amb{border-left:3px solid var(--y);padding:2px 0 2px 14px;color:var(--mute);margin:0 0 26px;max-width:54ch;font-size:15.5px}
+.amb strong{color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.badge{position:relative;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 30px 60px -30px #000,0 0 0 1px #ffd60a14;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.badge:hover{transform:translateY(-4px) rotate(-.4deg)}
+.badge::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--y)}
+.badge .who{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.av{width:72px;height:72px;flex:none;border-radius:18px;background:linear-gradient(140deg,#ffd60a,#e0a800);color:#0b0b0b;display:grid;place-items:center;font:700 28px "Inter Tight",sans-serif}
+.who h3{font-size:21px}.who p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.kv{display:grid;gap:0;margin:0;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-weight:500}
+.soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.soc a{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--p2);border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}
+.soc a:hover{border-color:var(--y);color:var(--y)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.badge{max-width:480px}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div class="rv">
+    <div class="pill"><b></b>Open to work · immediate joiner</div>
+    <h1>Lakshay Tyagi<em>Java Full Stack Developer</em></h1>
+    <p class="intro">I build end-to-end web apps on Spring Boot — clean REST APIs, solid data layers and responsive frontends — with a lean toward fintech: wallets, ledgers and safe transfers.</p>
+    <p class="amb"><strong>Ambition:</strong> design systems that stay fast and correct at millions of users — so I go deep on system design and sharpen DSA every week.</p>
+    <div class="cta">
+      <a class="btn p" href="Lakshay_Tyagi_Resume.pdf" download data-resume>Download resume ↓</a>
+      <a class="btn s" href="#work">See my work</a>
+    </div>
+  </div>
+  <aside class="badge rv" aria-label="Profile card">
+    <div class="who"><div class="av">LT</div><div><h3>Lakshay Tyagi</h3><p>Java Full Stack · Fintech · Applied AI</p></div></div>
+    <dl class="kv">
+      <div><dt>Location</dt><dd>New Delhi · open to relocate</dd></div>
+      <div><dt>Education</dt><dd>B.Tech CSE (AI &amp; ML), 2026</dd></div>
+      <div><dt>Core stack</dt><dd>Java · Spring Boot · SQL · JS</dd></div>
+      <div><dt>Looking for</dt><dd>Full stack / backend roles</dd></div>
+    </dl>
+    <div class="soc">
+      <a href="https://github.com/LuckSh1518">GitHub</a>
+      <a href="https://www.linkedin.com/in/laksh1518/">LinkedIn</a>
+      <a href="https://leetcode.com/u/Lakshay_tyagi_/">LeetCode</a>
+    </div>
+  </aside>
+</div></header>
+
+<style>
+.glance{padding-top:0}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gl div{background:var(--p1);padding:18px 20px;transition:background .3s}
+.gl div:hover{background:var(--p2)}
+.gl b{display:block;font:700 19px "Inter Tight",sans-serif;color:var(--y)}
+.gl span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="glance band" aria-label="At a glance"><div class="wrap">
+  <div class="gl rv">
+    <div><b>5 projects</b><span>2 full stack apps live on GitHub</span></div>
+    <div><b>Spring Boot</b><span>REST · JPA · Security</span></div>
+    <div><b>Fintech</b><span>wallets, ledgers, transfers</span></div>
+    <div><b>Applied AI</b><span>RAG, agents, evals</span></div>
+  </div>
+</div></section>
+
+<style>
+.work{background:var(--p1);border-block:1px solid var(--line)}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer;transition:all .25s}
+.flt button:hover{color:var(--ink);border-color:#ffffff40}
+.flt button[aria-pressed=true]{background:var(--y);color:#0b0b0b;border-color:var(--y)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s,opacity .35s}
+.card:hover{transform:translateY(-4px);border-color:#ffd60a99;box-shadow:0 18px 40px -24px #ffd60a55}
+.card.hide{display:none}
+.ct{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:21px}
+.card .sub{color:var(--mute);font-size:14px;margin-top:3px}
+.st{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.st.live{background:#ffd60a;color:#0b0b0b;border-color:var(--y)}
+.card p.what{margin:0;color:#d2d2cb;font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:14.5px}
+.card li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 12.5px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--p2);color:#d8d8d0}
+.ca{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.ca a{font-size:14px;min-height:40px;padding:0 14px}
+.soon{font-size:13.5px;color:var(--mute);display:inline-flex;align-items:center;min-height:40px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.more .card{padding:18px}.more .card h3{font-size:18px}
+@media(max-width:900px){.more{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.feat,.more{grid-template-columns:1fr}}
+</style>
+<section class="work band" id="work"><div class="wrap">
+  <div class="head rv">
+    <div><h2>My Work</h2><p>Real data, working code. Featured apps link straight to their GitHub repos.</p></div>
+    <div class="flt" role="group" aria-label="Filter work">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="fs" aria-pressed="false">Full stack</button>
+      <button type="button" data-f="fin" aria-pressed="false">Fintech</button>
+      <button type="button" data-f="ai" aria-pressed="false">AI</button>
+    </div>
+  </div>
+  <div class="feat" id="feat"></div>
+  <div class="more" id="more"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sk div{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .3s}
+.sk div:hover{border-color:#ffd60a80}
+.sk h3{font-size:15px;color:var(--y);margin-bottom:8px}
+.sk p{margin:0;font-size:14.5px;color:#d2d2cb}
+@media(max-width:860px){.sk{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sk{grid-template-columns:1fr}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <div class="head rv"><div><h2>Skills</h2><p>Grouped the way a system is built.</p></div></div>
+  <div class="sk rv" id="sgrid"></div>
+</div></section>
+
+<style>
+.edu{background:var(--p1);border-block:1px solid var(--line)}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tl div{border-top:3px solid var(--y);padding-top:14px}
+.tl time{font:600 13.5px "Inter Tight",sans-serif;color:var(--y)}
+.tl h3{font-size:17px;margin:4px 0}
+.tl p{margin:0;color:var(--mute);font-size:14.5px}
+.tl a{color:var(--ink)}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+</style>
+<section class="edu band" id="education"><div class="wrap">
+  <div class="head rv"><div><h2>Education &amp; practice</h2></div></div>
+  <div class="tl rv">
+    <div><time>2022 – 2026</time><h3>B.Tech CSE (AI &amp; ML)</h3><p>Dr. A.P.J. Abdul Kalam Technical University (AKTU). Coursework: DSA, OOP with Java, DBMS, OS, CN, ML.</p></div>
+    <div><time>Ongoing</time><h3>DSA in Java</h3><p>Striver's A2Z sheet and <a href="https://leetcode.com/u/Lakshay_tyagi_/">LeetCode</a> — arrays, hashing, recursion; now linked lists, trees and DP.</p></div>
+    <div><time>Ongoing</time><h3>System design</h3><p>Scalability, caching, queues and transactional consistency — applied to the payment systems I build.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact .box{background:var(--y);color:#0b0b0b;border-radius:22px;padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact h2{font-size:clamp(28px,4vw,40px)}
+.contact .box>div>p{margin:10px 0 0;color:#2b2b20;max-width:46ch}
+.cl{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.contact .btn.p{background:#0b0b0b;color:var(--y)}.contact .btn.p:hover{background:#2a2a24}
+.contact .btn.s{border-color:#0b0b0b55;color:#0b0b0b}.contact .btn.s:hover{border-color:#0b0b0b;color:#0b0b0b;background:#0b0b0b10}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;font-weight:600}
+.mail button{min-height:40px;padding:0 14px;border-radius:9px;border:1.5px solid #0b0b0b;background:transparent;color:#0b0b0b;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .2s}
+.mail button:hover{background:#0b0b0b14}
+footer{color:var(--mute);font-size:13.5px;text-align:center;padding:0 16px 32px}
+@media(max-width:760px){.contact .box{grid-template-columns:1fr}.cl{justify-content:flex-start}}
+</style>
+<section class="contact band" id="contact"><div class="wrap">
+  <div class="box rv">
+    <div>
+      <h2>Hiring a Java full stack developer?</h2>
+      <p>2026 graduate, immediate joiner, open to relocation. Happy to walk you through any project's code.</p>
+      <div class="mail"><span>tyagiluckshay100@gmail.com</span><button type="button" id="cp">Copy email</button></div>
+    </div>
+    <div class="cl">
+      <a class="btn p" href="mailto:tyagiluckshay100@gmail.com">Email me</a>
+      <a class="btn p" href="Lakshay_Tyagi_Resume.pdf" download data-resume>Resume ↓</a>
+      <a class="btn s" href="https://www.linkedin.com/in/laksh1518/">LinkedIn ↗</a>
+      <a class="btn s" href="https://github.com/LuckSh1518">GitHub ↗</a>
+      <a class="btn s" href="https://leetcode.com/u/Lakshay_tyagi_/">LeetCode ↗</a>
+    </div>
+  </div>
+</div></section>
+<footer>© 2026 Lakshay Tyagi · New Delhi</footer>
+
+<script>
+{
+const GH="https://github.com/LuckSh1518",EMAIL="tyagiluckshay100@gmail.com";
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const W=[
+ {n:"Fundlens",sub:"Startup discovery & hiring platform",st:"Live on GitHub",live:1,f:1,tg:["fs","ai"],r:GH+"/Fundlens",
+  what:"Helps job seekers find real startups, browse reviewed openings and request introductions — with consent built in.",
+  b:["Search & filter real Y Combinator company data","Admin-reviewed jobs and funding briefs; contacts shared only after acceptance","Optional AI resume matching, Google/LinkedIn sign-in, Docker setup"],
+  t:["Java 25","Spring Boot","PostgreSQL","Docker","JavaScript"]},
+ {n:"Payflow",sub:"Digital wallet & payments app",st:"Live on GitHub",live:1,f:1,tg:["fs","fin"],r:GH+"/Digital-wallet",
+  what:"A payment-style wallet where users onboard, add money, send it to others and track every rupee in a passbook.",
+  b:["Wallet balances, add-money and peer-to-peer transfers","Ledger with transaction IDs and a filterable passbook","Layered Spring Boot API behind a responsive web UI"],
+  t:["Java 21","Spring Boot","JPA","MySQL/H2","HTML/CSS/JS"]},
+ {n:"CodeSherpa",sub:"AI code-QA agent for Java repos",st:"In progress",tg:["ai"],
+  what:"Answers questions about a codebase with verified citations to the exact files.",t:["Spring AI","pgvector","RAG"]},
+ {n:"FinX",sub:"Financial intelligence platform",st:"In progress",tg:["fin","ai"],
+  what:"Categorizes transactions and finds spending patterns; built to plug in an AI insights service.",t:["Java 25","Spring Boot","Hibernate"]},
+ {n:"Video streaming",sub:"Final-year team project",st:"Academic",tg:["fs"],
+  what:"Multi-client MERN architecture serving several apps from one streaming backend.",t:["MongoDB","Express","React","Node.js"]}
+];
+const card=w=>`<article class="card" data-tg="${w.tg.join(' ')}"><div class="ct"><div><h3>${esc(w.n)}</h3><div class="sub">${esc(w.sub)}</div></div><span class="st${w.live?' live':''}">${esc(w.st)}</span></div><p class="what">${esc(w.what)}</p>${w.b?`<ul>${w.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="chips">${w.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${w.f?`<div class="ca">${w.r?`<a class="btn p" href="${esc(w.r)}">View code ↗</a>`:''}</div>`:`<div class="ca"><span class="soon">Repo coming soon</span></div>`}</article>`;
+document.getElementById('feat').innerHTML=W.filter(w=>w.f).map(card).join('');
+document.getElementById('more').innerHTML=W.filter(w=>!w.f).map(card).join('');
+const fb=[...document.querySelectorAll('.flt button')];
+fb.forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f;fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.card').forEach(c=>{const on=f==='all'||c.dataset.tg.split(' ').includes(f);c.classList.toggle('hide',!on);if(on){c.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.opacity=1}))}});
+}));
+const S=[["Languages","Java, JavaScript, SQL, C++, Python (basic)"],["Frontend","HTML5, CSS3, JavaScript (ES6+), React"],["Backend","Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Hibernate, REST"],["Databases","MySQL, PostgreSQL, H2, MongoDB"],["Tools","Git, GitHub, Maven, Docker, Postman, IntelliJ"],["AI & CS","RAG, Spring AI, DSA, OOP, SOLID, design patterns"]];
+document.getElementById('sgrid').innerHTML=S.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* scroll-in reveal */
+const els=[...document.querySelectorAll('.rv,.card')];
+els.forEach(e=>e.classList.add('rv'));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach((e,i)=>{e.style.transitionDelay=(e.classList.contains('card')?(i%3)*80:0)+'ms';io.observe(e)});
+  setTimeout(()=>els.forEach(e=>e.classList.add('in')),2500);
+}else els.forEach(e=>e.classList.add('in'));
+
+/* active nav link */
+const nl=[...document.querySelectorAll('.links a[href^="#"]')];
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['work','skills','education','contact'].forEach(id=>so.observe(document.getElementById(id)));
+
+/* copy email */
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(EMAIL);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Select & copy'}});
+
+/* one-click resume download: Claude downloads capability, plain download link elsewhere */
+let dl=null,pdf=null;
+fetch('Lakshay_Tyagi_Resume.pdf').then(r=>r.ok?r.blob():null).then(b=>{pdf=b}).catch(()=>{});
+try{window.claude&&window.claude.use&&window.claude.use("downloads").then(d=>{dl=d}).catch(()=>{})}catch(_){}
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('a[data-resume]');if(!a)return;
+  if(!dl&&!(window.claude&&window.claude.use))return;
+  e.preventDefault();const t=a.textContent;let d=dl;
+  if(!d){try{d=await Promise.race([window.claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),3000))])}catch(_){d=null}}
+  if(!d){location.href=a.getAttribute('href');return}
+  dl=d;
+  try{const b=pdf||await fetch(a.getAttribute('href')).then(r=>r.blob());await d.save({filename:"Lakshay_Tyagi_Resume.pdf",data:b});a.textContent='Downloaded ✓';setTimeout(()=>{a.textContent=t},2500)}
+  catch(err){if(err&&(err.code==='declined'||err.code==='rate_limited'))return;a.textContent='Try again';setTimeout(()=>{a.textContent=t},2500)}
+});
+}
+</script>
+</body>
+</html>
