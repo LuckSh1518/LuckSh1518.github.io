@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <title>Lakshay Tyagi — Java Full Stack Developer</title>
 <meta name="claude:search" content="A recruiter-friendly personal portfolio website for a Java full stack developer focused on fintech and applied AI. Visitors see a profile card, a quick at-a-glance strip, filterable work cards with GitHub links, skills, education and a one-click resume download. Black and yellow theme with smooth scroll-in transitions. Also known as a developer portfolio, personal site or resume website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +18,8 @@
    LAYOUT: hero (intro + badge), glance strip, My Work (2 featured + compact list), skills, education, contact. */
 :root{color-scheme:dark;--bg:#0b0b0b;--p1:#141413;--p2:#1b1b19;--y:#ffd60a;--ink:#f4f4ef;--mute:#a3a39b;--line:#2a2a26;--r:16px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:transparent;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(26px,3.4vw,36px)}
 a{color:inherit}
@@ -25,7 +28,8 @@ a{color:inherit}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .head p{margin:6px 0 0;color:var(--mute);max-width:56ch}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s}
-.btn:hover{transform:translateY(-2px)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+.btn:active{transform:scale(.97)}
 .btn.p{background:var(--y);color:#0b0b0b}.btn.p:hover{background:#fff}
 .btn.s{border-color:#ffffff33}.btn.s:hover{border-color:var(--y);color:var(--y)}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
@@ -38,7 +42,7 @@ a{color:inherit}
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:9;background:#0b0b0bd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:9;background:#0b0b0bd9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top)!important;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;max-width:1140px}
 nav{padding:0 max(5vw,16px)}
 .logo{font:700 17px "Inter Tight",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -48,12 +52,22 @@ nav{padding:0 max(5vw,16px)}
 .links a:hover,.links a.on{color:var(--ink);background:#ffffff0f}
 .links a.cv{background:var(--y);color:#0b0b0b;font-weight:600;margin-left:6px}
 .links a.cv:hover{background:#fff}
-@media(max-width:700px){.links a:not(.cv){display:none}}
+.mb{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center;margin-left:6px}
+.mb span,.mb span::before,.mb span::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .3s,background .3s}
+.mb span::before,.mb span::after{content:"";position:absolute;left:0}.mb span::before{top:-6px}.mb span::after{top:6px}
+nav.open .mb span{background:transparent}nav.open .mb span::before{transform:translateY(6px) rotate(45deg)}nav.open .mb span::after{transform:translateY(-6px) rotate(-45deg)}
+.mm{display:none}
+@media(max-width:760px){.links a:not(.cv){display:none}.mb{display:inline-flex}
+.mm{display:grid;overflow:hidden;max-height:0;transition:max-height .35s ease}
+nav.open .mm{max-height:320px}
+.mm a{padding:14px 4px;border-top:1px solid var(--line);text-decoration:none;font-weight:500}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>LT</i>Lakshay Tyagi</a>
-  <div class="links"><a href="#work">My Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="cv" href="Lakshay_Tyagi_Resume.pdf" download data-resume>Resume ↓</a></div>
-</div></nav>
+  <div class="links"><a href="#work">My Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="cv" href="Lakshay_Tyagi_Resume.pdf" download data-resume>Resume ↓</a><button class="mb" type="button" aria-label="Open menu" aria-expanded="false" id="mb"><span></span></button></div>
+</div>
+<div class="mm" id="mm"><a href="#work">My Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+</nav>
 
 <style>
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -67,7 +81,7 @@ nav{padding:0 max(5vw,16px)}
 .amb strong{color:var(--ink)}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .badge{position:relative;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 30px 60px -30px #000,0 0 0 1px #ffd60a14;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.badge:hover{transform:translateY(-4px) rotate(-.4deg)}
+@media(hover:hover){.badge:hover{transform:translateY(-4px) rotate(-.4deg)}}
 .badge::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--y)}
 .badge .who{display:flex;gap:16px;align-items:center;margin-bottom:20px}
 .av{width:72px;height:72px;flex:none;border-radius:18px;background:linear-gradient(140deg,#ffd60a,#e0a800);color:#0b0b0b;display:grid;place-items:center;font:700 28px "Inter Tight",sans-serif}
@@ -78,7 +92,9 @@ nav{padding:0 max(5vw,16px)}
 .soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
 .soc a{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--p2);border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}
 .soc a:hover{border-color:var(--y);color:var(--y)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.badge{max-width:480px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.badge{max-width:none}}
+@media(min-width:600px) and (max-width:860px){.badge .kv{grid-template-columns:1fr 1fr;column-gap:24px}}
+@media(max-width:480px){.cta .btn{flex:1 1 100%;justify-content:center}.kv div{flex-direction:column;gap:2px}.kv dd{text-align:left}.badge{padding:20px}}
 </style>
 <header class="hero band" id="top"><div class="wrap">
   <div class="rv">
@@ -110,7 +126,7 @@ nav{padding:0 max(5vw,16px)}
 <style>
 .glance{padding-top:0}
 .gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.gl div{background:var(--p1);padding:18px 20px;transition:background .3s}
+.gl div{background:var(--p1);padding:clamp(14px,3vw,18px) clamp(14px,3vw,20px);transition:background .3s}
 .gl div:hover{background:var(--p2)}
 .gl b{display:block;font:700 19px "Inter Tight",sans-serif;color:var(--y)}
 .gl span{font-size:14px;color:var(--mute)}
@@ -128,12 +144,13 @@ nav{padding:0 max(5vw,16px)}
 <style>
 .work{background:var(--p1);border-block:1px solid var(--line)}
 .flt{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:560px){.flt{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}.flt::-webkit-scrollbar{display:none}.flt button{flex:none}}
 .flt button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer;transition:all .25s}
 .flt button:hover{color:var(--ink);border-color:#ffffff40}
 .flt button[aria-pressed=true]{background:var(--y);color:#0b0b0b;border-color:var(--y)}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s,opacity .35s}
-.card:hover{transform:translateY(-4px);border-color:#ffd60a99;box-shadow:0 18px 40px -24px #ffd60a55}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:#ffd60a99;box-shadow:0 18px 40px -24px #ffd60a55}}
 .card.hide{display:none}
 .ct{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .card h3{font-size:21px}
@@ -157,7 +174,7 @@ nav{padding:0 max(5vw,16px)}
 .gh h3{font-size:20px}.gh .ghh p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .ghl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .repo{display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;transition:transform .3s,border-color .3s}
-.repo:hover{transform:translateY(-3px);border-color:#ffd60a99}
+@media(hover:hover){.repo:hover{transform:translateY(-3px);border-color:#ffd60a99}}
 .repo b{font:700 16px "Inter Tight",sans-serif;overflow-wrap:anywhere}
 .repo p{margin:0;color:var(--mute);font-size:14px;flex:1}
 .repo .m{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
@@ -233,6 +250,8 @@ nav{padding:0 max(5vw,16px)}
 .mail button:hover{background:#0b0b0b14}
 footer{color:var(--mute);font-size:13.5px;text-align:center;padding:0 16px 32px}
 @media(max-width:760px){.contact .box{grid-template-columns:1fr}.cl{justify-content:flex-start}}
+@media(max-width:480px){.cl .btn{flex:1 1 calc(50% - 10px);justify-content:center}}
+footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 </style>
 <section class="contact band" id="contact"><div class="wrap">
   <div class="box rv">
@@ -312,6 +331,10 @@ const nl=[...document.querySelectorAll('.links a[href^="#"]')];
 const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['work','skills','education','contact'].forEach(id=>so.observe(document.getElementById(id)));
 
+/* mobile menu */
+const nv=document.querySelector('nav'),mb=document.getElementById('mb');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
+document.querySelectorAll('#mm a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 /* copy email */
 document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(EMAIL);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Select & copy'}});
 
