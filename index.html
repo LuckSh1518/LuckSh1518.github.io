@@ -279,11 +279,11 @@ footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 const GH="https://github.com/LuckSh1518",EMAIL="tyagiluckshay100@gmail.com";
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const W=[
- {n:"Witcherr",sub:"Scam & phishing detection platform",st:"Live on GitHub",live:1,f:1,tg:["fs","fin"],r:GH+"/Witcherr",live:"https://witcher-voir.onrender.com",
+ {n:"Witcherr",sub:"Scam & phishing detection platform",st:"Live on GitHub",live:1,f:1,tg:["fs","fin"],r:GH+"/Witcherr",demo:"https://witcher-voir.onrender.com",
   what:"Paste a suspicious SMS, WhatsApp message or link and get an evidence-backed risk verdict — with your private data redacted first.",
   b:["Deterministic risk engine for India-focused scam tactics and look-alike URLs","Redacts OTPs, card, Aadhaar/PAN and UPI data before anything is stored","Hashed device tokens, rate limiting, strict CSP; 27 tests and CI"],
   t:["Java 21","Spring Boot 3.5","PostgreSQL","Docker","GitHub Actions"]},
- {n:"Fundlens",sub:"Startup discovery & hiring platform",st:"Live on GitHub",live:1,f:1,tg:["fs","ai"],r:GH+"/Fundlens",live:"https://fundlens-pqmx.onrender.com",
+ {n:"Fundlens",sub:"Startup discovery & hiring platform",st:"Live on GitHub",live:1,f:1,tg:["fs","ai"],r:GH+"/Fundlens",demo:"https://fundlens-pqmx.onrender.com",
   what:"Helps job seekers find real startups, browse reviewed openings and request introductions — with consent built in.",
   b:["Search & filter real Y Combinator company data","Admin-reviewed jobs and funding briefs; contacts shared only after acceptance","Optional AI resume matching, Google/LinkedIn sign-in, Docker setup"],
   t:["Java 25","Spring Boot","PostgreSQL","Docker","JavaScript"]},
@@ -298,7 +298,7 @@ const W=[
  {n:"Video streaming",sub:"Final-year team project",st:"Academic",tg:["fs"],
   what:"Multi-client MERN architecture serving several apps from one streaming backend.",t:["MongoDB","Express","React","Node.js"]}
 ];
-const card=w=>`<article class="card" data-tg="${w.tg.join(' ')}"><div class="ct"><div><h3>${esc(w.n)}</h3><div class="sub">${esc(w.sub)}</div></div><span class="st${w.live?' live':''}">${esc(w.st)}</span></div><p class="what">${esc(w.what)}</p>${w.b?`<ul>${w.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="chips">${w.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${w.f?`<div class="ca">${w.live?`<a class="btn p" href="${esc(w.live)}" target="_blank" rel="noopener">Live demo ↗</a>`:''}${w.r?`<a class="btn ${w.live?'s':'p'}" href="${esc(w.r)}" target="_blank" rel="noopener">View code ↗</a>`:''}</div>${w.live?'<p class="wake">Free hosting: first load can take ~1 min to wake up.</p>':''}`:`<div class="ca"><span class="soon">Repo coming soon</span></div>`}</article>`;
+const card=w=>`<article class="card" data-tg="${w.tg.join(' ')}"><div class="ct"><div><h3>${esc(w.n)}</h3><div class="sub">${esc(w.sub)}</div></div><span class="st${w.live?' live':''}">${esc(w.st)}</span></div><p class="what">${esc(w.what)}</p>${w.b?`<ul>${w.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="chips">${w.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${w.f?`<div class="ca">${w.demo?`<a class="btn p" href="${esc(w.demo)}" target="_blank" rel="noopener">Live demo ↗</a>`:''}${w.r?`<a class="btn ${w.demo?'s':'p'}" href="${esc(w.r)}" target="_blank" rel="noopener">View code ↗</a>`:''}</div>${w.demo?'<p class="wake">Free hosting: first load can take ~1 min to wake up.</p>':''}`:`<div class="ca"><span class="soon">Repo coming soon</span></div>`}</article>`;
 document.getElementById('feat').innerHTML=W.filter(w=>w.f).map(card).join('');
 document.getElementById('more').innerHTML=W.filter(w=>!w.f).map(card).join('');
 const fb=[...document.querySelectorAll('.flt button')];
